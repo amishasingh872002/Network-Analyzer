@@ -1,0 +1,58 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+.container {
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.cards {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.card {
+    flex: 1;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 18px;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Card Colors */
+.blue { background: linear-gradient(45deg, #2193b0, #6dd5ed); }
+.cyan { background: linear-gradient(45deg, #00c6ff, #0072ff); }
+.red { background: linear-gradient(45deg, #ff416c, #ff4b2b); }
+.orange { background: linear-gradient(45deg, #f7971e, #ffd200); }
+
+.alerts {
+    margin-top: 20px;
+}
+
+.alert {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Alert Colors */
+.high {
+    background: #ff4b2b;
+}
+
+.medium {
+    background: #f7971e;
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Network Behavior Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta http-equiv="refresh" content="2">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛡 Network Behavior Analyzer</h1>
+
+    <div class="cards">
+
+        <div class="card blue">
+            <h2>{{ stats.total_packets }}</h2>
+            <p>Total Packets</p>
+        </div>
+
+        <div class="card cyan">
+            <h2>{{ stats.unique_ips }}</h2>
+            <p>Unique IPs</p>
+        </div>
+
+        <div class="card red">
+            <h2>{{ stats.high_alerts }}</h2>
+            <p>High Alerts</p>
+        </div>
+
+        <div class="card orange">
+            <h2>{{ stats.medium_alerts }}</h2>
+            <p>Medium Alerts</p>
+        </div>
+
+    </div>
+
+    <h2>📊 Traffic Graph</h2>
+
+    <canvas id="packetChart" height="100"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+    const ctx = document.getElementById('packetChart').getContext('2d');
+
+    const packetChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: {{ chart_labels | safe }},
+            datasets: [{
+                label: 'Packets',
+                data: {{ chart_data | safe }},
+                borderWidth: 3,
+                borderColor: '#00ffcc',
+                backgroundColor: 'rgba(0,255,204,0.1)',
+                tension: 0.4
+            }]
+        },
+        options: {
+            scales: {
+                x: { ticks: { color: "white" } },
+                y: { ticks: { color: "white" } }
+            },
+            plugins: {
+                legend: {
+                    labels: { color: "white" }
+                }
+            }
+        }
+    });
+    </script>
+
+    <h2>⚠ Alerts</h2>
+
+    <div class="alerts">
+        {% for alert, risk in alerts %}
+            <div class="alert {{ risk.lower() }}">
+                <strong>{{ risk }}</strong> — {{ alert }}
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>
